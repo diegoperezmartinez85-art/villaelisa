@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12041220">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12041245">
 <meta name="theme-color" content="#3f72b5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -621,7 +621,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 <script>
 (function(){
 const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
-const KEY='ve_panel_v1';
+const KEY=(/[?&]demo/.test(location.search)?'ve_panel_demo':'ve_panel_v1');
 const BASE={...Object.fromEntries(PL.map(p=>[p.n,p.d]))};
 let DATA=null;
 function load(){try{DATA=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DATA=null}}
@@ -1012,7 +1012,7 @@ const st=document.createElement('style');st.textContent='@media (hover:hover) an
 <script>
 /* nx-bell: campanita de avisos + avisos para todos los celulares desde el servidor */
 (function(){
-const $=i=>document.getElementById(i),KEY='ve_panel_v1',KS='ve_seen_av';
+const $=i=>document.getElementById(i),KEY=(/[?&]demo/.test(location.search)?'ve_panel_demo':'ve_panel_v1'),KS='ve_seen_av';
 const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
 const IC={aviso:['#3f72b5','<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/>','Aviso'],
  pub:['#d4802a','<path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>','Promo'],
@@ -1136,8 +1136,8 @@ const prev=window.VE&&VE.onRefresh;if(window.VE)VE.onRefresh=function(){prev&&pr
 </script>
 <script>
 /* NEXOS · lo que el complejo publica desde el panel (con usuario) llega a todos los celulares */
-(function(){const KEY='ve_panel_v1',API='https://nexos-mapas.diegoperezmartinez85.workers.dev',B='villaelisa';let bc=null;try{bc=new BroadcastChannel('ve')}catch(e){}
-async function pull(){try{const r=await fetch(API+'/data?b='+B+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d||!Array.isArray(d.av))return;
+(function(){const KEY=(/[?&]demo/.test(location.search)?'ve_panel_demo':'ve_panel_v1'),API='https://nexos-mapas.diegoperezmartinez85.workers.dev',B='villaelisa';let bc=null;try{bc=new BroadcastChannel('ve')}catch(e){}
+async function pull(){if(/[?&]demo/.test(location.search))return;try{const r=await fetch(API+'/data?b='+B+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();if(!d||!Array.isArray(d.av))return;
  let cur=null;try{cur=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
  if(cur&&cur.ts&&d.ts&&cur.ts>=d.ts)return;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){return}bc&&bc.postMessage('cloud')}catch(e){}}
 pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});

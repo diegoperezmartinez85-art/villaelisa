@@ -77,7 +77,7 @@ load();
 const pnl=document.getElementById('pnl');
 function fit(){const pm=document.body.classList.contains('pm');const s=pm?Math.min((innerHeight-36)/872,(innerWidth-160)/(418+440),1.1):Math.min((innerHeight-36)/872,(innerWidth-(innerWidth>900?400:24))/418,1.15);ph.style.transform='scale('+s+')';ph.style.margin=(-(872*(1-s))/2)+'px '+(-(418*(1-s))/2)+'px';
  pnl.style.transform='scale('+s+')';pnl.style.margin=(-(860*(1-s))/2)+'px '+(-(440*(1-s))/2)+'px'}
-function pm(on){document.body.classList.toggle('pm',on);document.getElementById('pb').classList.toggle('on',on);const f=document.getElementById('pfr');if(on&&!f.src)f.src='/panel/';fit()}
+function pm(on){document.body.classList.toggle('pm',on);document.getElementById('pb').classList.toggle('on',on);const f=document.getElementById('pfr');if(on&&!f.src)f.src='/panel/?demo=1';fit()}
 document.getElementById('pb').onclick=()=>pm(!document.body.classList.contains('pm'));
 if(!/[?&]solo/.test(location.search))setTimeout(()=>pm(true),0);
 addEventListener('resize',fit);fit();
