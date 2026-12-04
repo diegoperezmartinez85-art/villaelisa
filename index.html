@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12041350">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12041355">
 <meta name="theme-color" content="#3f72b5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -1150,11 +1150,11 @@ pull();setInterval(()=>{if(!document.hidden)pull()},30000);document.addEventList
 <style id="tve-bfly">#vefx{position:fixed;inset:0;z-index:14;pointer-events:none;overflow:hidden}#vefx .bfly{position:absolute;left:0;top:0;width:36px;height:30px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));will-change:transform}#vefx .bfly .w{transform-origin:50% 50%;animation:veflap .22s ease-in-out infinite alternate}@keyframes veflap{from{transform:scaleX(1)}to{transform:scaleX(.25)}}</style>
 <script>(function(){const fx=document.getElementById('vefx');let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(rm||!fx||!fx.animate)return;
 const BC=[['#5384c4','#24467a'],['#c5d917','#4d5a00'],['#f59e0b','#7c2d12'],['#f472b6','#831843'],['#38bdf8','#0c4a6e']];
-function bfly(){if(document.hidden||fx.childElementCount>2)return;const c=BC[Math.floor(Math.random()*BC.length)];const e=document.createElement('div');e.className='bfly';
+const wl=()=>{const w=document.getElementById('wel');return !w||w.classList.contains('off')};function bfly(){if(document.hidden||fx.childElementCount>2||!wl())return;const c=BC[Math.floor(Math.random()*BC.length)];const e=document.createElement('div');e.className='bfly';
 e.innerHTML='<svg viewBox="0 0 26 22" width="36" height="30"><g class="w"><path d="M13 11C9 3 2 2 2 7s5 6 11 4z" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width=".8"/><path d="M13 11c4-8 11-9 11-4s-5 6-11 4z" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width=".8"/><path d="M13 11c-3 3-7 7-8 4s3-4 8-4zM13 11c3 3 7 7 8 4s-3-4-8-4z" fill="'+c[0]+'" opacity=".85" stroke="'+c[1]+'" stroke-width=".8"/></g><path d="M13 7v9" stroke="'+c[1]+'" stroke-width="1.6" stroke-linecap="round"/></svg>';
 fx.appendChild(e);const W=innerWidth,H=innerHeight;const ltr=Math.random()<.5;const y0=H*(0.3+Math.random()*0.4);const kf=[];const N=9;
 for(let i=0;i<=N;i++){const t=i/N;const x=ltr?-40+t*(W+80):W+40-t*(W+80);const y=y0+Math.sin(t*Math.PI*3+Math.random())*40-t*H*0.12;kf.push({transform:'translate('+x+'px,'+y+'px) rotate('+(Math.sin(t*9)*14)+'deg)'})}
 const a=e.animate(kf,{duration:11000+Math.random()*5000,easing:'linear'});a.onfinish=()=>e.remove()}
-window._veBfly=bfly;function loop(){setTimeout(()=>{bfly();loop()},9000+Math.random()*9000)}setTimeout(bfly,3000);loop()})();</script>
+window._veBfly=bfly;function loop(){setTimeout(()=>{bfly();loop()},9000+Math.random()*9000)}setTimeout(bfly,3000);loop();const w=document.getElementById('wel');if(w&&!wl()){const mo=new MutationObserver(()=>{if(wl()){mo.disconnect();setTimeout(bfly,1500)}});mo.observe(w,{attributes:true,attributeFilter:['class']})}})();</script>
 </body>
 </html>
