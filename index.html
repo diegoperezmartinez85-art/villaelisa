@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12041215">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12041220">
 <meta name="theme-color" content="#3f72b5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -1108,25 +1108,27 @@ const okI=u=>typeof u==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(u)
 const G=k=>{try{const d=window.VE&&VE.data();const g=d&&d.gen&&d.gen[k];return g&&g.on!==false&&g.marca?g:null}catch(e){return null}};
 const IMG={};function pre(){['wel','foto','sol','ag'].forEach(k=>{const g=G(k);if(g&&okI(g.img)){if(!IMG[k]||IMG[k].src!==g.img){const im=new Image();im.src=g.img;IMG[k]=im}}else delete IMG[k]})}
 const st=document.createElement('style');st.textContent=`
-.vgs{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 4px;padding:9px 12px;border-radius:14px;background:#fff;border:1px solid rgba(30,53,80,.10);box-shadow:0 4px 14px rgba(30,53,80,.06)}
-.vgs span{font:700 10.5px "Open Sans",sans-serif;letter-spacing:.9px;text-transform:uppercase;color:#8a8174;white-space:nowrap}
-.vgs img{height:34px;max-width:120px;object-fit:contain;border-radius:6px}
-.vgs b{font:700 15px Cabin,"Open Sans",sans-serif;color:#1e3550}
+.vgs{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0 4px;padding:12px 14px 14px;border-radius:16px;background:#fff;border:1px solid rgba(30,53,80,.10);box-shadow:0 6px 18px rgba(30,53,80,.07)}
+.vgs span{font:700 10.5px "Open Sans",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8a8174;white-space:nowrap}
+.vgs .vr{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;max-width:100%}
+.vgs img{height:56px;max-width:150px;object-fit:contain;border-radius:10px;flex:none}
+.vgs b{font:700 20px/1.15 Cabin,"Open Sans",sans-serif;color:#1e3550;overflow:hidden;text-overflow:ellipsis}
 .vgs.e{border-style:dashed;background:#faf9f6;box-shadow:none}.vgs.e span{color:#a39a8c}
 #wel .vgs{margin:2px 0 14px}
-.vgs.in{justify-content:flex-start;margin:8px 0 0;padding:6px 10px;background:rgba(255,255,255,.7)}
-.vgs.in img{height:24px}.vgs.in b{font-size:13px}
+.vgs.in{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;margin:10px 0 0;padding:8px 10px;background:rgba(255,255,255,.75);box-shadow:none}
+.vgs.in .vr{gap:8px}.vgs.in img{height:36px;max-width:90px}.vgs.in b{font-size:15px}.vgs.in span{font-size:9.5px;white-space:normal;max-width:90px;line-height:1.2}
 `;document.head.appendChild(st);
 function html(k,o){const g=G(k);o=o||{};if(!g)return o.noEmpty?'':`<div class="vgs e"><span>Espacio para patrocinador</span></div>`;
- return `<div class="vgs${o.inline?' in':''}"><span>${SL[k]}</span>${okI(g.img)?`<img src="${g.img}" alt="${E(g.marca)}">`:''}${okI(g.img)&&!o.inline?'':`<b>${E(g.marca)}</b>`}</div>`}
+ return `<div class="vgs${o.inline?' in':''}"><span>${SL[k]}</span><div class="vr">${okI(g.img)?`<img src="${g.img}" alt="">`:''}<b>${E(g.marca)}</b></div></div>`}
 function wel(){const wc=document.querySelector('#wel .wc');if(!wc)return;let b=wc.querySelector('.vgw');if(!b){b=document.createElement('div');b.className='vgw';const h=wc.querySelector('.hrs');(h||wc.querySelector('.ws')).after(b)}b.innerHTML=html('wel')}
 function frame(c,W2,H2,M){const g=G('foto');if(!g)return;const im=IMG.foto;const has=im&&im.complete&&im.naturalWidth;
- const lbl=SL.foto.toUpperCase();c.save();c.font='800 18px "Open Sans", Arial, sans-serif';const lw=c.measureText(lbl).width;
- let iw=0,ih=56;if(has){ih=56;iw=Math.min(220,im.naturalWidth*ih/im.naturalHeight)}else{c.font='700 30px Cabin, Arial, sans-serif';iw=c.measureText(g.marca).width}
- const pw=Math.max(lw,iw)+40,ph=ih+60,x=W2-M-pw-14,y=M+14;
- c.fillStyle='rgba(255,255,255,.94)';c.beginPath();c.moveTo(x+18,y);c.arcTo(x+pw,y,x+pw,y+ph,18);c.arcTo(x+pw,y+ph,x,y+ph,18);c.arcTo(x,y+ph,x,y,18);c.arcTo(x,y,x+pw,y,18);c.closePath();c.fill();
- c.fillStyle='#8a8174';c.font='800 18px "Open Sans", Arial, sans-serif';c.fillText(lbl,x+(pw-lw)/2,y+28);
- if(has)c.drawImage(im,x+(pw-iw)/2,y+40,iw,ih);else{c.fillStyle='#1e3550';c.font='700 30px Cabin, Arial, sans-serif';c.fillText(g.marca,x+(pw-iw)/2,y+80)}c.restore()}
+ const lbl=SL.foto.toUpperCase();c.save();c.font='800 20px "Open Sans", Arial, sans-serif';const lw=c.measureText(lbl).width;
+ c.font='700 36px Cabin, Arial, sans-serif';let name=g.marca;while(c.measureText(name).width>360&&name.length>3)name=name.slice(0,-2)+'…';const nw=c.measureText(name).width;
+ let iw=0,ih=0;if(has){ih=96;iw=Math.min(200,im.naturalWidth*ih/im.naturalHeight)}
+ const gap=has?18:0,rowW=iw+gap+nw,pw=Math.max(lw,rowW)+48,ph=(has?ih:44)+74,x=W2-M-pw-14,y=M+14;
+ c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.moveTo(x+22,y);c.arcTo(x+pw,y,x+pw,y+ph,22);c.arcTo(x+pw,y+ph,x,y+ph,22);c.arcTo(x,y+ph,x,y,22);c.arcTo(x,y,x+pw,y,22);c.closePath();c.fill();
+ c.fillStyle='#8a8174';c.font='800 20px "Open Sans", Arial, sans-serif';c.fillText(lbl,x+(pw-lw)/2,y+34);
+ const rx=x+(pw-rowW)/2,ry=y+50;if(has)c.drawImage(im,rx,ry,iw,ih);c.fillStyle='#1e3550';c.font='700 36px Cabin, Arial, sans-serif';c.textBaseline='middle';c.fillText(name,rx+iw+gap,ry+(has?ih:44)/2);c.restore()}
 window.VEG={html,frame,refresh(){pre();wel()}};
 pre();wel();
 const prev=window.VE&&VE.onRefresh;if(window.VE)VE.onRefresh=function(){prev&&prev();VEG.refresh()};
