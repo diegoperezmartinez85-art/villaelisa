@@ -1,12 +1,12 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo · Mapa y panel de Termas Villa Elisa</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Demo · Mapa y panel de Termas Villa Elisa</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/icon-192.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Open+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#0a3350;--bg2:#05233a;--ink:#eaf6fd;--mut:#a8cde3;--acc:#38bdf8}
+:root{--bg1:#0a3350;--bg2:#05233a;--ink:#eaf6fd;--mut:#a8cde3;--acc:#7eaae0}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden;background:radial-gradient(1200px 800px at 25% 15%,#0e6fa6,transparent 60%),radial-gradient(900px 700px at 85% 95%,#0a5d8c,transparent 60%),var(--bg2);color:var(--ink);font-family:Nunito,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{height:100%;overflow:hidden;background:radial-gradient(1200px 800px at 25% 15%,#0e6fa6,transparent 60%),radial-gradient(900px 700px at 85% 95%,#0a5d8c,transparent 60%),var(--bg2);color:var(--ink);font-family:"Open Sans",-apple-system,"Segoe UI",Roboto,sans-serif}
 .wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7vw}
 .side{width:280px;display:flex;flex-direction:column;gap:18px}
-.side h1{font:700 32px/1.12 Fredoka,Nunito,sans-serif;letter-spacing:-.2px}.side .lg{width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.side h1{font:700 32px/1.12 Cabin,"Open Sans",sans-serif;letter-spacing:-.2px}.side .lg{width:84px;height:84px;border-radius:22px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .side h1 span{color:var(--acc)}
 .side p{color:var(--mut);font-size:15px;line-height:1.5}
 .qr{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
@@ -32,13 +32,13 @@ iframe{position:absolute;left:0;top:47px;width:390px;height:797px;border:0;backg
 .pnl .bar i{width:11px;height:11px;border-radius:50%;background:#f87171}.pnl .bar i:nth-child(2){background:#fbbf24}.pnl .bar i:nth-child(3){background:#34d399}
 .pnl .bar span{margin-left:10px;flex:1;height:24px;border-radius:8px;background:#fff;color:#5b7385;font:600 12px system-ui;display:flex;align-items:center;padding:0 10px}
 .pnl iframe{position:static;width:100%;height:820px;border:0;background:#f3f8fb;display:block}
-.cap{position:absolute;top:-46px;left:0;right:0;text-align:center;font:800 15px Nunito;color:#bae6fd;letter-spacing:.04em}
-.sync{display:none;flex-direction:column;align-items:center;gap:10px;color:#bae6fd;font:800 12.5px Nunito;letter-spacing:.06em;text-transform:uppercase;flex:none}
+.cap{position:absolute;top:-46px;left:0;right:0;text-align:center;font:800 15px "Open Sans";color:#bae6fd;letter-spacing:.04em}
+.sync{display:none;flex-direction:column;align-items:center;gap:10px;color:#bae6fd;font:800 12.5px "Open Sans";letter-spacing:.06em;text-transform:uppercase;flex:none}
 .sync i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(56,189,248,.15);box-shadow:0 0 0 1px rgba(56,189,248,.35)}
 body.pm .sync{display:flex}
 body.pm .wrap{gap:3vw}
 body.pm .side{display:none}body.pm .pnl{display:block}
-.tools button.on{background:#38bdf8;color:#052338;border-color:#38bdf8}
+.tools button.on{background:#7eaae0;color:#052338;border-color:#7eaae0}
 </style></head><body>
 <div class="wrap">
  <div class="side">
@@ -49,7 +49,7 @@ body.pm .side{display:none}body.pm .pnl{display:block}
   <div class="by">Un desarrollo de Nexos</div>
  </div>
  <div class="pnl" id="pnl"><div class="bar"><i></i><i></i><i></i><span>villaelisa.nexosmaps.com/panel</span></div><iframe id="pfr" title="Panel de Termas Villa Elisa"></iframe></div>
- <div class="sync"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>En vivo</div>
+ <div class="sync"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7eaae0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>En vivo</div>
  <div class="phone" id="ph">
   <div class="body"></div>
   <div class="btn" style="left:-3px;top:170px;width:4px;height:34px"></div>

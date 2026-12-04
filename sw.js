@@ -1,5 +1,5 @@
 // Nexos · Villa Elisa: red primero, copia guardada si no hay señal. No toca el servidor de avisos.
-const C='ve-v1';
+const C='ve-v2';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
