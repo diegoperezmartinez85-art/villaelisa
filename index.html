@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12041420">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12041425">
 <meta name="theme-color" content="#3f72b5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -499,11 +499,11 @@ function makeFrame(img,name){const W2=1080,H2=1350,cv=document.createElement('ca
  const M=36,PW=W2-2*M,PH=H2-2*M-240;const r=Math.max(PW/img.width,PH/img.height),iw=img.width*r,ih=img.height*r;
  c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=24;rr(c,M,M,PW,PH,36);c.fillStyle='#fff';c.fill();c.restore();
  c.save();rr(c,M,M,PW,PH,36);c.clip();c.drawImage(img,M+(PW-iw)/2,M+(PH-ih)/2,iw,ih);c.restore();
- const lg=new Image();lg.onload=()=>{const lw=360,lh=lw*lg.height/lg.width;c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=20;c.shadowOffsetY=6;c.drawImage(lg,M+22,M+22,lw,lh);c.restore();fin()};lg.onerror=fin;lg.src=LOGOSRC;
+ const LS=150,LX=W2-M-LS-6,LY=H2-240+26;let hasLg=false;const lg=new Image();lg.onload=()=>{hasLg=true;c.save();c.shadowColor='rgba(0,0,0,.3)';c.shadowBlur=18;c.shadowOffsetY=5;rr(c,LX,LY,LS,LS,30);c.fillStyle='#fff';c.fill();c.restore();c.save();rr(c,LX,LY,LS,LS,30);c.clip();const k=Math.min((LS-20)/lg.width,(LS-20)/lg.height),w=lg.width*k,h=lg.height*k;c.drawImage(lg,LX+(LS-w)/2,LY+(LS-h)/2,w,h);c.restore();fin()};lg.onerror=fin;lg.src=LOGOSRC;
  function fin(){const y0=H2-240+28;c.fillStyle='#fde047';c.font='800 34px "Open Sans", Arial, sans-serif';c.fillText('ESTUVE EN',M+10,y0+22);
-  c.fillStyle='#fff';let fs=76;c.font='700 '+fs+'px Cabin, "Open Sans", Arial, sans-serif';while(c.measureText(name).width>W2-2*M-20&&fs>40){fs-=4;c.font='700 '+fs+'px Cabin, "Open Sans", Arial, sans-serif'}c.fillText(name,M+10,y0+22+fs);
+  c.fillStyle='#fff';let fs=76;c.font='700 '+fs+'px Cabin, "Open Sans", Arial, sans-serif';while(c.measureText(name).width>W2-2*M-20-(hasLg?LS+24:0)&&fs>40){fs-=4;c.font='700 '+fs+'px Cabin, "Open Sans", Arial, sans-serif'}c.fillText(name,M+10,y0+22+fs);
   c.font='800 32px "Open Sans", Arial, sans-serif';c.fillStyle='rgba(255,255,255,.92)';const d=new Intl.DateTimeFormat('es-AR',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date());c.fillText(d+' · Termas Villa Elisa',M+10,H2-M-14);
-  c.font='700 22px "Open Sans", Arial, sans-serif';c.fillStyle='rgba(255,255,255,.6)';const tg='nexosmaps.com';c.fillText(tg,W2-M-c.measureText(tg).width-6,H2-M-16);
+  c.font='700 22px "Open Sans", Arial, sans-serif';c.fillStyle='rgba(255,255,255,.6)';const tg='nexosmaps.com';c.fillText(tg,W2-M-c.measureText(tg).width-6,H2-M-6);
   try{window.VEG&&VEG.frame(c,W2,H2,M)}catch(_){}cv.toBlob(b=>{PHB=b;const url=URL.createObjectURL(b);$('phw').innerHTML='<img alt="Foto con marco" src="'+url+'">';$('phd').href=url;$('phd').download='termas_villa_elisa_'+name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'_').toLowerCase()+'.jpg';$('mph').classList.add('on');try{history.pushState({ph:1},'')}catch(_){}},'image/jpeg',.9)}}
 function closePH(fromPop){if(!$('mph').classList.contains('on'))return;$('mph').classList.remove('on');if(!fromPop&&history.state&&history.state.ph)history.back()}
 $('phx').onclick=()=>closePH();$('phb').onclick=()=>closePH();addEventListener('popstate',()=>closePH(true));$('mph').addEventListener('click',e=>{if(e.target===$('mph'))closePH()});
