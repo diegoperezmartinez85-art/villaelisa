@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="nx-build" content="12041245">
+<meta name="nx-build" content="12091600">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3f72b5">
@@ -335,7 +335,32 @@ rGen();
 
 
 // ---------- estadísticas (ejemplo)
-function stats(){const hrs=[8,10,12,14,16,18,20],v=[54,140,188,211,196,150,92];const mx=Math.max(...v);
+function stats(){const h1=document.querySelector('#v-st h1 .ex');if(h1)h1.style.display=TOK?'none':'';if(TOK)return statsLive();statsDemo()}
+const fmtN=n=>Number(n||0).toLocaleString('es-AR');
+const nrmK=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24);
+function nameOf(k){if(k==='bungalows')return 'Bungalows';if(k==='ecomodulos')return 'Ecomódulos';const p=PLACES.find(x=>nrmK(x.n)===k);if(p)return p.n;const a=(D.ads||[]).find(x=>nrmK(x.marca)===k)||Object.values(D.gen||{}).find(x=>x&&nrmK(x.marca)===k);return a?a.marca:k}
+let stDays=7;
+async function statsLive(){const v=$('stv');v.innerHTML='<div class="empty">Cargando estadísticas…</div>';
+ let rows=null;try{const r=await fetch(API+'/stats?b='+B+'&days='+stDays+'&t='+Date.now(),{headers:{'Authorization':'Bearer '+TOK.t},cache:'no-store'});if(r.status===401){v.innerHTML='<div class="empty">Tu sesión venció. Entrá de nuevo para ver las estadísticas.</div>';return}rows=await r.json()}catch(e){}
+ if(!Array.isArray(rows)){v.innerHTML='<div class="empty">No se pudieron cargar las estadísticas. Revisá la conexión y volvé a abrir esta sección.</div>';return}
+ const sum=(f)=>{const o={};rows.forEach(x=>{const d=x.d&&x.d[f];if(d&&typeof d==='object')for(const[k,n]of Object.entries(d))o[k]=(o[k]||0)+n});return o};
+ const tot=f=>rows.reduce((a,x)=>a+((x.d&&+x.d[f])||0),0);
+ const real=x=>x&&x.d?Math.max(0,(x.d.v||0)-(x.d.dm||0)):0;
+ const hoy=real(rows[0]),per=rows.reduce((a,x)=>a+real(x),0);
+ const rt=sum('rt'),sel=sum('sel'),ad=sum('ad'),qq=sum('q'),hr=sum('hr');
+ const nRt=Object.values(rt).reduce((a,b)=>a+b,0),nQ=Object.values(qq).reduce((a,b)=>a+b,0),nAd=Object.values(ad).reduce((a,b)=>a+b,0);
+ const top=(o,n=6)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
+ const list=(o,lab,fn)=>{const t=top(o);if(!t.length)return `<div class="card"><b style="font-size:15.5px">${lab}</b><p style="margin:6px 0 0;color:var(--mut)">Todavía sin datos.</p></div>`;const m=t[0][1];return `<div class="card"><b style="font-size:15.5px">${lab}</b><ul class="top" style="list-style:none;margin:8px 0 0;padding:0">${t.map(([k,c])=>`<li><span style="width:150px;font-weight:700;font-size:14px">${esc(fn?fn(k):k)}</span><div class="bw"><i style="width:${c/m*100}%"></i></div><b style="width:44px;text-align:right;font-size:13px">${fmtN(c)}</b></li>`).join('')}</ul></div>`};
+ const H=[];for(let i=7;i<=23;i++)H.push([i,hr[i]||0]);const mx=Math.max(1,...H.map(x=>x[1]));
+ const per2=stDays===1?'hoy':'en '+stDays+' días';
+ v.innerHTML=`<div class="qk" style="margin:0 0 12px">${[[1,'Hoy'],[7,'7 días'],[30,'30 días']].map(([d,l])=>`<button data-d="${d}" style="${d===stDays?'background:var(--ink);color:#fff':''}">${l}</button>`).join('')}</div>
+ <div class="kp"><div class="card"><b>${fmtN(hoy)}</b><span>Visitas al mapa hoy</span></div><div class="card"><b>${fmtN(per)}</b><span>Visitas ${per2}</span></div><div class="card"><b>${fmtN(nRt)}</b><span>Recorridos a pie ${per2}</span></div><div class="card"><b>${fmtN(nQ)}</b><span>Búsquedas ${per2}</span></div></div>
+ <div class="card"><b style="font-size:15.5px">Visitas por hora · ${per2}</b><div class="bars" style="margin-bottom:22px">${H.map(([h,n])=>`<div style="height:${n/mx*100}%" title="${fmtN(n)}"><span>${h%2?'':h}</span></div>`).join('')}</div></div>
+ ${list(sel,'Lugares más consultados',nameOf)}${list(rt,'A dónde fueron caminando',nameOf)}${list(qq,'Lo más buscado')}${list(ad,'Patrocinios tocados',nameOf)}
+ <div class="card"><b style="font-size:15.5px">Avisos y fotos</b><p style="margin:6px 0 0;color:var(--mut)">Abrieron los avisos <b style="color:var(--ink)">${fmtN(tot('nw'))} veces</b> y sacaron <b style="color:var(--ink)">${fmtN(tot('alb'))} fotos con marco</b> ${per2}. Los patrocinios por lugar se tocaron <b style="color:var(--ink)">${fmtN(nAd)} veces</b>.</p></div>
+ <p style="text-align:center;color:var(--mut);font-size:12.5px">Datos reales y anónimos, sin información personal. Cada celular cuenta una visita por día. No incluye las pruebas de la demo.</p>`;
+ v.querySelectorAll('.qk button').forEach(b=>b.onclick=()=>{stDays=+b.dataset.d;statsLive()})}
+function statsDemo(){const hrs=[8,10,12,14,16,18,20],v=[54,140,188,211,196,150,92];const mx=Math.max(...v);
  const top=[['Piscina 1',402],['Mi bungalow',377],['Velissa Spa Termal',296],['Piscina 6 · Con olas',251],['Gastronomía del Lago',214],['Sanitarios',187]];const tm=top[0][1];
  $('stv').innerHTML=`<div class="kp"><div class="card"><b>1.185</b><span>Visitas al mapa hoy</span><br><em>+18% vs. sábado pasado</em></div><div class="card"><b>742</b><span>Recorridos a pie</span><br><em>63% de las visitas</em></div><div class="card"><b>2.310</b><span>Búsquedas</span></div><div class="card"><b>4,2 min</b><span>Uso promedio</span></div></div>
  <div class="card"><b style="font-size:15.5px">Visitas por hora</b><div class="bars" style="margin-bottom:22px">${v.map((n,i)=>`<div style="height:${n/mx*100}%"><span>${hrs[i]}</span></div>`).join('')}</div></div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="nx-build" content="12042050">
+<meta name="robots" content="noindex"><meta name="nx-build" content="12091600">
 <meta name="theme-color" content="#3f72b5">
 
 <link rel="apple-touch-icon" href="/icon-192.png"><link rel="icon" href="/icon-192.png">
@@ -1202,5 +1202,32 @@ window._veHere={start,stop,sim:(lat,lng,acc)=>{const w=geo2w(lat,lng);me=w;$('zl
 })();</script>
 <style id="tve-welfit">#wel .wft{position:sticky;bottom:-18px;z-index:2;margin:6px -20px -18px;padding:12px 20px 16px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 16px)}#wel .wft .wgo{margin-top:0}#wel .wft .wig{margin-top:8px;padding:8px 14px}
 @media (max-height:760px){.whero{height:128px}}@media (max-height:680px){.whero{height:96px}}</style>
+<script id="ve-stats">
+/* Estadísticas anónimas (sin datos personales): visitas, lugares, recorridos, búsquedas, patrocinios, avisos y fotos. */
+(function(){
+const API='https://nexos-mapas.diegoperezmartinez85.workers.dev',B='villaelisa';
+const DM=/[?&]demo/.test(location.search)||(function(){try{return window.self!==window.top}catch(e){return true}})();
+const nrm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const key=pl=>pl?(pl.c==='bun'?(/eco/i.test(pl.n)?'ecomodulos':'bungalows'):nrm(pl.n).replace(/[^a-z0-9]/g,'').slice(0,24)):'';
+const ST={sel:{},rt:{},ad:{},nw:0,alb:0,q:[]};let dirty=false;
+const bump=(o,k)=>{if(!k)return;o[k]=(o[k]||0)+1;dirty=true};
+const day=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+function flush(){let vis=false;try{const k='ve_v_'+day();if(!localStorage.getItem(k)){localStorage.setItem(k,'1');vis=true}}catch(e){}
+ if(!dirty&&!vis)return;const h=new Date(Date.now()-3*3600e3).getUTCHours();
+ const body=Object.assign({},ST,vis?{v:1,h,lg:'es',dm:DM?1:0}:{});const s=JSON.stringify(body);
+ let ok=false;try{ok=navigator.sendBeacon(API+'/ev?b='+B,s)}catch(e){}if(!ok){try{fetch(API+'/ev?b='+B,{method:'POST',body:s,keepalive:true,mode:'cors'})}catch(e){}}
+ ST.sel={};ST.rt={};ST.ad={};ST.nw=0;ST.alb=0;ST.q=[];dirty=false}
+const wrap=(n,f)=>{const o=window[n];if(typeof o!=='function')return;window[n]=function(){try{f.apply(this,arguments)}catch(e){}return o.apply(this,arguments)}};
+wrap('open',pl=>{if(pl&&pl.n)bump(ST.sel,key(pl))});
+wrap('startNav',pl=>{if(pl&&pl.n)bump(ST.rt,key(pl))});
+wrap('makeFrame',()=>{ST.alb++;dirty=true});
+document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
+ if(t.closest('#nxb')||t.closest('#nxt')){ST.nw++;dirty=true}
+ if(t.closest('#adc')&&window.__ad&&window.__ad.marca)bump(ST.ad,nrm(window.__ad.marca).replace(/[^a-z0-9]/g,'').slice(0,24))},true);
+const q=document.getElementById('q');if(q)q.addEventListener('change',()=>{const v=q.value.trim();if(v.length>1&&ST.q.length<5){ST.q.push(v.slice(0,30));dirty=true}});
+setTimeout(flush,4000);setInterval(flush,600000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
+})();
+</script>
 </body>
 </html>
